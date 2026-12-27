@@ -1,0 +1,54 @@
+# Скопируйте в config.toml и заполните. config.toml содержит секреты — никому не отправляйте.
+
+[telegram]
+# https://my.telegram.org → API development tools → создать приложение
+api_id = 0
+api_hash = ""
+# Канал: @username, ссылка https://t.me/username или числовой ID (-100...) для приватного
+channel = "@my_music_channel"
+
+[spotify]
+# https://developer.spotify.com/dashboard → Create app.
+#   Redirect URI: http://127.0.0.1:8888/callback   (именно 127.0.0.1, localhost Spotify не принимает)
+#   API: Web API. Для приложений уровня Personal нужен Spotify Premium.
+client_id = ""
+redirect_uri = "http://127.0.0.1:8888/callback"
+# Ссылка на плейлист или его ID
+playlist = "https://open.spotify.com/playlist/XXXXXXXXXXXXXXXXXXXXXX"
+
+[bot]
+# Создайте бота у @BotFather и вставьте токен. Чат привяжется при `musicsync setup`.
+token = ""
+# chat_id = 123456789   # можно указать вручную вместо привязки
+
+[sync]
+telegram_to_spotify = true
+spotify_to_telegram = true
+# Сколько треков максимум заливать в канал за один запуск (чтобы не завалить канал при первом запуске)
+max_uploads_per_run = 15
+# Не публиковать в канал треки, добавленные в плейлист раньше этой даты (ISO, напр. "2026-12-01"). Пусто — все.
+spotify_added_after = ""
+# Присылать отчёт, даже если ничего не изменилось
+notify_when_nothing = false
+
+[matching]
+# Совпадение >= auto_threshold применяется автоматически, ниже — уходит в очередь разбора
+auto_threshold = 0.85
+# Ниже этого порога вариант считается «не найдено» (но всё равно показывается в разборе)
+review_threshold = 0.55
+
+[youtube]
+# Насколько уверенным должно быть совпадение, чтобы залить в канал без вопросов
+auto_threshold = 0.80
+# Максимальная разница длительности с треком из Spotify, секунд
+max_duration_diff = 7
+mp3_bitrate = "192"
+# Подпись к посту (HTML). Доступно: {artist} {title} {album} {spotify}. Пусто — без подписи.
+caption = ""
+# caption = '<a href="{spotify}">Spotify</a>'
+
+[shazam]
+# Распознавание по звуку для файлов без тегов и не найденных по названию
+enabled = true
+# Сколько файлов распознавать за один запуск (каждый — скачивание + запрос)
+max_per_run = 40
